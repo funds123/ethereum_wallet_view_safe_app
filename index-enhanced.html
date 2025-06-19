@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ethereum Wallet Viewer</title>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.8.1/dist/ethers.umd.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.7/minified/html5-qrcode.min.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f0f2f5; margin: 0; padding: 2rem; }
+    .container {
+      max-width: 500px; background: white; padding: 2rem; margin: auto;
+      border-radius: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%; padding: 0.75rem; margin-top: 1rem;
+      font-size: 1rem; border-radius: 0.5rem; border: 1px solid #ccc;
+    }
+    button { background: #007bff; color: white; border: none; }
+    button:hover { background: #0056b3; }
+    .info { margin-top: 1rem; font-size: 0.95rem; word-break: break-word; }
+    #qr-reader { width: 100%; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Ethereum Wallet Viewer</h2>
+    <button onclick="connectWallet()">🔌 Connect MetaMask</button>
+    <input id="addressInput" type="text" placeholder="Enter wallet or ENS name" />
+    <button onclick="checkWallet()">🔍 Check Wallet</button>
+    <button onclick="startQR()">📸 Scan QR</button>
+    <div id="qr-reader" style="display:none;"></div>
+    <div class="info" id="result"></div>
+  </div>
+
+  <script>
+    let provider;
+
+    async function connectWallet() {
+      if (window.ethereum) {
+        try {
+          await window.ethereum.request({ method: 'eth_requestAccounts' });
+          provider = new ethers.BrowserProvider(window.ethereum);
+          alert('✅ Wallet connected!');
+        } catch (error) {
+          console.error(error);
+          alert('❌ Wallet connection failed');
+        }
+      } else {
+        alert('🦊 MetaMask not found');
+      }
+    }
+
+    async function resolveAddress(input) {
+      const p = provider || new ethers.BrowserProvider(ethers.getDefaultProvider());
+      if (input.endsWith('.eth')) {
+        try {
+          const resolved = await p.resolveName(input);
+          return resolved;
+        } catch {
+          return null;
+        }
+      }
+      return input;
+    }
+
+    async function checkWallet() {
+      const inputRaw = document.getElementById('addressInput').value.trim();
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = '🔄 Fetching...';
+
+      try {
+        const address = await resolveAddress(inputRaw);
+        if (!ethers.isAddress(address)) {
+          resultDiv.innerHTML = '❌ Invalid address or ENS';
+          return;
+        }
+
+        const p = provider || new ethers.BrowserProvider(ethers.getDefaultProvider());
+        const balance = await p.getBalance(address);
+        const ethBalance = ethers.formatEther(balance);
+
+        const usdtAbi = ['function balanceOf(address) view returns (uint256)'];
+        const usdtAddress = '0xdAC17F958D2ee523a2206206994597C13D831ec7';
+        const contract = new ethers.Contract(usdtAddress, usdtAbi, p);
+        const usdtRaw = await contract.balanceOf(address);
+        const usdt = (Number(usdtRaw) / 1e6).toFixed(2);
+
+        resultDiv.innerHTML = `
+          ✅ <strong>Address:</strong><br/> ${address}<br/><br/>
+          🪙 <strong>ETH Balance:</strong> ${ethBalance} ETH<br/>
+          💵 <strong>USDT Balance:</strong> ${usdt} USDT
+        `;
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerHTML = '⚠️ Error fetching wallet data';
+      }
+    }
+
+    function startQR() {
+      const qrRegion = document.getElementById('qr-reader');
+      qrRegion.style.display = 'block';
+      const html5QrCode = new Html5Qrcode("qr-reader");
+      html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: 250 },
+        (decodedText) => {
+          document.getElementById('addressInput').value = decodedText;
+          html5QrCode.stop();
+          qrRegion.style.display = 'none';
+        },
+        (errorMsg) => {}
+      );
+    }
+  </script>
+</body>
+</html>
