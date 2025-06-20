@@ -1,0 +1,11 @@
+{
+      "name": "Ethereum Wallet Viewer",
+      "description": "View and manage ETH, tokens, owners, modules for any Safe.",
+      "iconPath": "icon.png",
+      "url": "https://funds123.github.io/ethereum_wallet_view_safe_app/",
+      "accessControl": {
+        "type": "domain",
+        "value": "github.io"
+      },
+      "chainIds": [1, 100, 137, 42161, 8453]
+}
