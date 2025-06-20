@@ -1,0 +1,8 @@
+{
+  "name": "Ethereum Wallet Viewer",
+  "description": "A Safe-compatible dApp to view ETH and USDT balances.",
+  "iconPath": "favicon.png",
+  "homepageUrl": "https://funds123.github.io/ethereum-wallet-viewer/",
+  "chains": ["ethereum"],
+  "author": "funds123"
+}

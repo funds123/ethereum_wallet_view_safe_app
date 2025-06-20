@@ -1,0 +1,114 @@
+import { useState, useEffect } from 'react';
+import { ethers } from 'ethers';
+import QRScanner from './QRScanner';
+
+interface WalletInfo {
+  address: string;
+  balance: string;
+  transactions: Transaction[];
+}
+
+interface Transaction {
+  hash: string;
+  from: string;
+  to: string;
+  value: string;
+  timestamp: number;
+}
+
+export default function WalletViewer() {
+  const [walletAddress, setWalletAddress] = useState('');
+  const [walletInfo, setWalletInfo] = useState<WalletInfo | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [showScanner, setShowScanner] = useState(false);
+
+  const provider = new ethers.JsonRpcProvider('https://eth-mainnet.g.alchemy.com/v2/demo');
+
+  const fetchWalletInfo = async (address: string) => {
+    if (!ethers.isAddress(address)) {
+      setError('Invalid Ethereum address');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+
+    try {
+      // Get balance
+      const balance = await provider.getBalance(address);
+      const balanceInEth = ethers.formatEther(balance);
+
+      // Get recent transactions (simplified - in real app you'd use Etherscan API)
+      const latestBlock = await provider.getBlockNumber();
+      const transactions: Transaction[] = [];
+
+      // Fetch last 5 blocks to find transactions
+      for (let i = 0; i < 5 && transactions.length < 10; i++) {
+        const block = await provider.getBlock(latestBlock - i, true);
+        if (block && block.transactions) {
+          for (const tx of block.transactions) {
+            if (typeof tx === 'object' && (tx.from === address || tx.to === address)) {
+              transactions.push({
+                hash: tx.hash,
+                from: tx.from || '',
+                to: tx.to || '',
+                value: ethers.formatEther(tx.value),
+                timestamp: block.timestamp
+              });
+            }
+          }
+        }
+      }
+
+      setWalletInfo({
+        address,
+        balance: balanceInEth,
+        transactions: transactions.slice(0, 10)
+      });
+    } catch (err) {
+      setError('Failed to fetch wallet information');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAddressSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (walletAddress.trim()) {
+      fetchWalletInfo(walletAddress.trim());
+    }
+  };
+
+  const handleQRScan = (address: string) => {
+    setWalletAddress(address);
+    setShowScanner(false);
+    fetchWalletInfo(address);
+  };
+
+  const formatAddress = (address: string) => {
+    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  };
+
+  const formatTimestamp = (timestamp: number) => {
+    return new Date(timestamp * 1000).toLocaleString();
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-4xl mx-auto px-4">
+        <div className="bg-white rounded-lg shadow-lg p-6">
+          <h1 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+            Ethereum Wallet Viewer
+          </h1>
+
+          {/* Address Input Form */}
+          <form onSubmit={handleAddressSubmit} className="mb-6">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={walletAddress}
+                onChange={(e) => setWalletAddress(e.target.value)}
+                placeholder="Enter Ethereum address (0x...)"
+                className="flex-1 px-4 py-2
