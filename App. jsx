@@ -1,0 +1,160 @@
+import React, { useState, useEffect } from "react";
+import { ethers } from "ethers";
+import WalletScanner from "./WalletScanner";
+
+const USDT_ADDRESS = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
+const USDT_ABI = [
+  "function balanceOf(address owner) view returns (uint256)",
+  "function decimals() view returns (uint8)"
+];
+
+export default function App() {
+  const [address, setAddress] = useState("");
+  const [ethBalance, setEthBalance] = useState(null);
+  const [usdtBalance, setUsdtBalance] = useState(null);
+  const [ensName, setEnsName] = useState("");
+  const [error, setError] = useState("");
+  const [showScanner, setShowScanner] = useState(false);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("walletAddress");
+    if (stored) {
+      setAddress(stored);
+      fetchBalances(stored);
+    }
+  }, []);
+
+  const fetchBalances = async (input) => {
+    try {
+      const provider = new ethers.BrowserProvider(window.ethereum || ethers.getDefaultProvider());
+      let finalAddress = input;
+
+      const isENS = input.endsWith(".eth");
+      if (isENS) {
+        const resolved = await provider.resolveName(input);
+        if (!resolved) throw new Error("Invalid ENS name.");
+        finalAddress = resolved;
+      } else if (!ethers.isAddress(input)) {
+        throw new Error("Invalid address.");
+      }
+
+      const eth = await provider.getBalance(finalAddress);
+      setEthBalance(ethers.formatEther(eth));
+
+      const usdt = new ethers.Contract(USDT_ADDRESS, USDT_ABI, provider);
+      const raw = await usdt.balanceOf(finalAddress);
+      const decimals = await usdt.decimals();
+      setUsdtBalance(Number(raw) / 10 ** decimals);
+
+      const name = await provider.lookupAddress(finalAddress);
+      setEnsName(name || "");
+
+      setError("");
+    } catch (e) {
+      console.error(e);
+      setError(e.message);
+      setEthBalance(null);
+      setUsdtBalance(null);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const value = e.target.value.trim();
+    setAddress(value);
+    localStorage.setItem("walletAddress", value);
+  };
+
+  const handleSubmit = () => {
+    fetchBalances(address);
+  };
+
+  const connectMetaMask = async () => {
+    try {
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const [account] = await provider.send("eth_requestAccounts", []);
+      setAddress(account);
+      localStorage.setItem("walletAddress", account);
+      fetchBalances(account);
+    } catch (err) {
+      alert("MetaMask connection failed.");
+    }
+  };
+
+  const handleScan = (scanned) => {
+    setShowScanner(false);
+    setAddress(scanned);
+    localStorage.setItem("walletAddress", scanned);
+    fetchBalances(scanned);
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2>Ethereum Wallet Viewer</h2>
+
+      <input
+        type="text"
+        placeholder="Enter address or ENS"
+        value={address}
+        onChange={handleInputChange}
+        onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+        style={styles.input}
+      />
+
+      <div style={styles.buttonRow}>
+        <button onClick={handleSubmit} style={styles.button}>Check</button>
+        <button onClick={connectMetaMask} style={styles.button}>MetaMask</button>
+        <button onClick={() => setShowScanner(true)} style={styles.button}>QR Scan</button>
+      </div>
+
+      {error && <p style={styles.error}>{error}</p>}
+
+      {ethBalance && (
+        <div style={styles.card}>
+          <p><strong>ENS:</strong> {ensName || "N/A"}</p>
+          <p><strong>ETH:</strong> {ethBalance}</p>
+          <p><strong>USDT:</strong> {usdtBalance}</p>
+        </div>
+      )}
+
+      {showScanner && <WalletScanner onScan={handleScan} onClose={() => setShowScanner(false)} />}
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    padding: "1rem",
+    maxWidth: 400,
+    margin: "auto",
+    fontFamily: "sans-serif",
+    textAlign: "center"
+  },
+  input: {
+    width: "100%",
+    padding: "0.5rem",
+    fontSize: "1rem",
+    marginBottom: "1rem"
+  },
+  buttonRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "1rem"
+  },
+  button: {
+    flex: 1,
+    margin: "0 5px",
+    padding: "0.5rem",
+    backgroundColor: "#333",
+    color: "#fff",
+    border: "none",
+    cursor: "pointer"
+  },
+  card: {
+    backgroundColor: "#f4f4f4",
+    padding: "1rem",
+    borderRadius: "8px"
+  },
+  error: {
+    color: "red"
+  }
+};
