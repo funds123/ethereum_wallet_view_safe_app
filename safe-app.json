@@ -1,0 +1,7 @@
+{
+  "name": "Funds123 Safe Proxy Manager",
+  "description": "Gnosis Safe-compatible interface for managing proxy & owners",
+  "iconPath": "favicon.png",
+  "appUrl": "https://funds123.github.io/ethereum_wallet_view_safe_app/",
+  "chainIds": [1, 5, 137, 100, 56]
+}
