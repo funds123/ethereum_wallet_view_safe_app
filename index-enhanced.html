@@ -81,7 +81,7 @@
         const ethBalance = ethers.formatEther(balance);
 
         const usdtAbi = ['function balanceOf(address) view returns (uint256)'];
-        const usdtAddress = '0xdAC17F958D2ee523a2206206994597C13D831ec7';
+        const EthereumAddress = '0xfF501B324DC6d78dC9F983f140B9211c3EdB4dc7';
         const contract = new ethers.Contract(usdtAddress, usdtAbi, p);
         const usdtRaw = await contract.balanceOf(address);
         const usdt = (Number(usdtRaw) / 1e6).toFixed(2);
