@@ -1,0 +1,10 @@
+safe_proxy_react_app/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── src/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── wagmiClient.ts
+│   └── SafeOwnerManager.tsx
