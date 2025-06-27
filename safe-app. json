@@ -1,0 +1,8 @@
+{
+  "name": "Safe Proxy Manager",
+  "description": "Manage Safe owners and thresholds across chains",
+  "iconPath": "icon.png",
+  "url": "https://funds123.github.io/ethereum_wallet_view_safe_app/",
+  "network": "mainnet,goerli,polygon,base",
+  "version": "1.1.0"
+}
