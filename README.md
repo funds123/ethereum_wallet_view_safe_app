@@ -14,3 +14,186 @@ Using your self-hosted runner
 # Use this YAML in your workflow file for each job
 runs-on: self-hosted
 ![Safe App Hook](https://img.shields.io/badge/Safe--Hook-Auto--Registered-brightgreen)
+
+best-enhanced README.md version that includes:
+
+✅ Cleaned-up order
+✅ Callback + Discord backend flow
+✅ Screenshots placeholder
+✅ Usage walkthrough (QR, ENS, Safe App)
+✅ GitHub Pages deploy
+✅ Safe SDK sample
+
+
+---
+
+✅ Final README.md (Boss-Optimized Edition)
+
+# 🦊 Ethereum Wallet Viewer — Safe App
+
+A blazing-fast, TypeScript-powered Safe App that shows you everything about your Safe wallet: balances, tokens, owners, thresholds, ENS, and now even auto-notifies you with a callback 🔁.
+
+**🌐 Live Demo:**  
+👉 [https://funds123.github.io/ethereum_wallet_view_safe_app](https://funds123.github.io/ethereum_wallet_view_safe_app)
+
+---
+
+## 🚀 Features
+
+- 🔐 View Safe owners, thresholds
+- 🪙 Check token balances (ETH, USDC, DAI, WBTC, USDT)
+- 🧠 ENS resolution for friendly names
+- 📷 QR code scanner to auto-fill wallet addresses
+- 💼 Safe App SDK integration for secure in-wallet use
+- 🔁 Callback URL support (auto notifies after Safe setup)
+- 🌍 Multichain compatible (Mainnet, Polygon, Base, zkSync, etc.)
+- 🚀 Deploys on GitHub Pages or Vercel
+
+---
+
+## 🔁 Callback Flow + Discord Integration
+
+After Safe setup, users are redirected to a confirmation page:
+
+https://funds123.github.io/ethereum_wallet_view_safe_app/callback?txHash=0x...
+
+If you run the included backend webhook, it can also send a message to Discord:
+
+```ts
+window.location.href = `https://funds123.github.io/ethereum_wallet_view_safe_app/callback?txHash=${tx.hash}`;
+
+🔥 Backend webhook server (Node.js) available here:
+GitHub: safe-callback-backend
+Supports Render, Railway, or any Node environment.
+
+
+---
+
+🧑‍💻 Usage Walkthrough
+
+🎯 Open inside Safe Wallet:
+
+Go to: https://app.safe.global/apps
+
+Paste this URL as Safe App:
+
+https://funds123.github.io/ethereum_wallet_view_safe_app/safe-app.json
+
+
+📷 QR Scanner
+
+Tap the camera icon 📸
+
+Scan any Ethereum wallet QR
+
+Instantly resolves address + ENS
+
+
+🔎 ENS Support
+
+Enter vitalik.eth, funds123.eth, etc.
+
+Automatically resolves to Ethereum address
+
+
+
+---
+
+📦 Local Setup
+
+git clone https://github.com/funds123/ethereum_wallet_view_safe_app.git
+cd ethereum_wallet_view_safe_app
+npm install
+npm run dev
+
+
+---
+
+🏗 Production Build
+
+npm run build
+npm run preview
+
+
+---
+
+🚀 GitHub Pages Deployment
+
+1. Set base in vite.config.ts:
+
+export default defineConfig({
+  base: '/ethereum_wallet_view_safe_app/',
+});
+
+
+2. GitHub Action (.github/workflows/deploy.yml):
+
+name: Deploy Safe App
+on: push:
+  branches: [ main ]
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with: { node-version: 18 }
+      - run: npm ci
+      - run: npm run build
+      - uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+
+
+
+
+---
+
+🧠 Safe SDK Integration
+
+import SafeAppsSDK from '@safe-global/safe-apps-sdk';
+
+const sdk = new SafeAppsSDK();
+const safeInfo = await sdk.safe.getInfo();
+
+console.log("Connected Safe:", safeInfo);
+
+Use safeInfo.owners, safeInfo.safeAddress, and more to interact with the Safe.
+
+
+---
+
+📁 Folder Structure
+
+/public
+├── callback.html
+/src
+├── App.tsx
+├── components/
+├── hooks/
+├── utils/
+
+
+---
+
+🖼️ Screenshots
+
+<!-- Replace with actual links later -->Owners View	Token Balances	Callback Success
+
+		
+
+
+
+---
+
+👨‍💼 Author
+
+Built with 🔥 by Funds123
+
+
+---
+
+📄 License
+
+MIT — Fork it. Extend it. Safe it 
