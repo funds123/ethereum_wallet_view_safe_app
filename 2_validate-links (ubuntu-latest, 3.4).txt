@@ -1,0 +1,289 @@
+﻿2025-06-12T11:01:34.7994672Z Current runner version: '2.325.0'
+2025-06-12T11:01:34.8018624Z ##[group]Runner Image Provisioner
+2025-06-12T11:01:34.8019397Z Hosted Compute Agent
+2025-06-12T11:01:34.8019921Z Version: 20250529.345
+2025-06-12T11:01:34.8020583Z Commit: 22237e57af968c281070ffa8ed912c1b754f9a23
+2025-06-12T11:01:34.8021278Z Build Date: 2025-05-29T20:18:30Z
+2025-06-12T11:01:34.8021916Z ##[endgroup]
+2025-06-12T11:01:34.8022514Z ##[group]Operating System
+2025-06-12T11:01:34.8023078Z Ubuntu
+2025-06-12T11:01:34.8023500Z 24.04.2
+2025-06-12T11:01:34.8024021Z LTS
+2025-06-12T11:01:34.8024439Z ##[endgroup]
+2025-06-12T11:01:34.8024895Z ##[group]Runner Image
+2025-06-12T11:01:34.8025919Z Image: ubuntu-24.04
+2025-06-12T11:01:34.8026444Z Version: 20250602.3.0
+2025-06-12T11:01:34.8027426Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20250602.3/images/ubuntu/Ubuntu2404-Readme.md
+2025-06-12T11:01:34.8029032Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20250602.3
+2025-06-12T11:01:34.8029956Z ##[endgroup]
+2025-06-12T11:01:34.8031097Z ##[group]GITHUB_TOKEN Permissions
+2025-06-12T11:01:34.8032907Z Contents: read
+2025-06-12T11:01:34.8033537Z Metadata: read
+2025-06-12T11:01:34.8033994Z Packages: read
+2025-06-12T11:01:34.8034477Z ##[endgroup]
+2025-06-12T11:01:34.8037153Z Secret source: Actions
+2025-06-12T11:01:34.8037854Z Prepare workflow directory
+2025-06-12T11:01:34.8363330Z Prepare all required actions
+2025-06-12T11:01:34.8401385Z Getting action download info
+2025-06-12T11:01:35.4318449Z ##[group]Download immutable action package 'actions/checkout@v4'
+2025-06-12T11:01:35.4319665Z Version: 4.2.2
+2025-06-12T11:01:35.4320805Z Digest: sha256:ccb2698953eaebd21c7bf6268a94f9c26518a7e38e27e0b83c1fe1ad049819b1
+2025-06-12T11:01:35.4322142Z Source commit SHA: 11bd71901bbe5b1630ceea73d27597364c9af683
+2025-06-12T11:01:35.4323364Z ##[endgroup]
+2025-06-12T11:01:35.5369119Z Download action repository 'ruby/setup-ruby@v1' (SHA:a4effe49ee8ee5b8b5091268c473a4628afb5651)
+2025-06-12T11:01:35.7919018Z Complete job name: validate-links (ubuntu-latest, 3.4)
+2025-06-12T11:01:35.8695323Z ##[group]Run actions/checkout@v4
+2025-06-12T11:01:35.8696250Z with:
+2025-06-12T11:01:35.8696747Z   repository: pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:35.8697530Z   token: ***
+2025-06-12T11:01:35.8697946Z   ssh-strict: true
+2025-06-12T11:01:35.8698375Z   ssh-user: git
+2025-06-12T11:01:35.8698806Z   persist-credentials: true
+2025-06-12T11:01:35.8699288Z   clean: true
+2025-06-12T11:01:35.8699726Z   sparse-checkout-cone-mode: true
+2025-06-12T11:01:35.8700244Z   fetch-depth: 1
+2025-06-12T11:01:35.8700661Z   fetch-tags: false
+2025-06-12T11:01:35.8701091Z   show-progress: true
+2025-06-12T11:01:35.8701529Z   lfs: false
+2025-06-12T11:01:35.8701941Z   submodules: false
+2025-06-12T11:01:35.8702436Z   set-safe-directory: true
+2025-06-12T11:01:35.8703131Z ##[endgroup]
+2025-06-12T11:01:35.9782385Z Syncing repository: pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:35.9785659Z ##[group]Getting Git version info
+2025-06-12T11:01:35.9787402Z Working directory is '/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util'
+2025-06-12T11:01:35.9789662Z [command]/usr/bin/git version
+2025-06-12T11:01:35.9836385Z git version 2.49.0
+2025-06-12T11:01:35.9863744Z ##[endgroup]
+2025-06-12T11:01:35.9880538Z Temporarily overriding HOME='/home/runner/work/_temp/ec54af58-374a-4210-8826-7422e4eb2d7b' before making global git config changes
+2025-06-12T11:01:35.9883305Z Adding repository directory to the temporary git global config as a safe directory
+2025-06-12T11:01:35.9895539Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:35.9930124Z Deleting the contents of '/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util'
+2025-06-12T11:01:35.9933984Z ##[group]Initializing the repository
+2025-06-12T11:01:35.9939206Z [command]/usr/bin/git init /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:36.0008501Z hint: Using 'master' as the name for the initial branch. This default branch name
+2025-06-12T11:01:36.0010580Z hint: is subject to change. To configure the initial branch name to use in all
+2025-06-12T11:01:36.0011760Z hint: of your new repositories, which will suppress this warning, call:
+2025-06-12T11:01:36.0012471Z hint:
+2025-06-12T11:01:36.0013150Z hint: 	git config --global init.defaultBranch <name>
+2025-06-12T11:01:36.0013762Z hint:
+2025-06-12T11:01:36.0014329Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2025-06-12T11:01:36.0015912Z hint: 'development'. The just-created branch can be renamed via this command:
+2025-06-12T11:01:36.0016986Z hint:
+2025-06-12T11:01:36.0017568Z hint: 	git branch -m <name>
+2025-06-12T11:01:36.0019368Z Initialized empty Git repository in /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util/.git/
+2025-06-12T11:01:36.0029955Z [command]/usr/bin/git remote add origin https://github.com/pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:36.0065822Z ##[endgroup]
+2025-06-12T11:01:36.0067129Z ##[group]Disabling automatic garbage collection
+2025-06-12T11:01:36.0069615Z [command]/usr/bin/git config --local gc.auto 0
+2025-06-12T11:01:36.0098185Z ##[endgroup]
+2025-06-12T11:01:36.0099335Z ##[group]Setting up auth
+2025-06-12T11:01:36.0104305Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-06-12T11:01:36.0133563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-06-12T11:01:36.0424049Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-06-12T11:01:36.0453315Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-06-12T11:01:36.0671783Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2025-06-12T11:01:36.0706781Z ##[endgroup]
+2025-06-12T11:01:36.0723847Z ##[group]Fetching the repository
+2025-06-12T11:01:36.0726822Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d19d44b0352829703b06237b061cb6132604b50:refs/remotes/origin/main
+2025-06-12T11:01:36.3306005Z From https://github.com/pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:36.3307268Z  * [new ref]         8d19d44b0352829703b06237b061cb6132604b50 -> origin/main
+2025-06-12T11:01:36.3333562Z ##[endgroup]
+2025-06-12T11:01:36.3335423Z ##[group]Determining the checkout info
+2025-06-12T11:01:36.3337187Z ##[endgroup]
+2025-06-12T11:01:36.3339969Z [command]/usr/bin/git sparse-checkout disable
+2025-06-12T11:01:36.3387302Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2025-06-12T11:01:36.3415317Z ##[group]Checking out the ref
+2025-06-12T11:01:36.3418306Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2025-06-12T11:01:36.3471543Z Switched to a new branch 'main'
+2025-06-12T11:01:36.3474140Z branch 'main' set up to track 'origin/main'.
+2025-06-12T11:01:36.3482035Z ##[endgroup]
+2025-06-12T11:01:36.3514963Z [command]/usr/bin/git log -1 --format=%H
+2025-06-12T11:01:36.3537018Z 8d19d44b0352829703b06237b061cb6132604b50
+2025-06-12T11:01:36.3797074Z ##[group]Run ruby/setup-ruby@v1
+2025-06-12T11:01:36.3798150Z with:
+2025-06-12T11:01:36.3798957Z   ruby-version: 3.4
+2025-06-12T11:01:36.3799851Z   bundler-cache: true
+2025-06-12T11:01:36.3800767Z ##[endgroup]
+2025-06-12T11:01:36.5279793Z ##[group]Modifying PATH
+2025-06-12T11:01:36.5282989Z Entries added to PATH to use selected Ruby:
+2025-06-12T11:01:36.5286212Z   /opt/hostedtoolcache/Ruby/3.4.4/x64/bin
+2025-06-12T11:01:36.5288288Z ##[endgroup]
+2025-06-12T11:01:36.5314643Z ##[group]Downloading Ruby
+2025-06-12T11:01:36.5318173Z https://github.com/ruby/ruby-builder/releases/download/toolcache/ruby-3.4.4-ubuntu-24.04.tar.gz
+2025-06-12T11:01:36.8859346Z Took   0.35 seconds
+2025-06-12T11:01:36.8862142Z ##[endgroup]
+2025-06-12T11:01:36.8864474Z ##[group]Extracting  Ruby
+2025-06-12T11:01:36.8893156Z [command]/usr/bin/tar -xz -C /opt/hostedtoolcache/Ruby/3.4.4 -f /home/runner/work/_temp/fee7499f-44e5-40d2-8ca8-96e73c83a215
+2025-06-12T11:01:37.3915018Z Took   0.51 seconds
+2025-06-12T11:01:37.3917777Z ##[endgroup]
+2025-06-12T11:01:37.3919152Z ##[group]Print Ruby version
+2025-06-12T11:01:37.3934475Z [command]/opt/hostedtoolcache/Ruby/3.4.4/x64/bin/ruby --version
+2025-06-12T11:01:37.4006249Z ruby 3.4.4 (2025-05-14 revision a38531fd3f) +PRISM [x86_64-linux]
+2025-06-12T11:01:37.4014417Z Took   0.01 seconds
+2025-06-12T11:01:37.4017006Z ##[endgroup]
+2025-06-12T11:01:37.4019141Z ##[group]Installing Bundler
+2025-06-12T11:01:37.4022342Z Using Bundler 2 shipped with ruby-3.4.4
+2025-06-12T11:01:37.4024172Z Took   0.00 seconds
+2025-06-12T11:01:37.4026586Z ##[endgroup]
+2025-06-12T11:01:37.4027810Z > bundle install
+2025-06-12T11:01:37.4029874Z Could not determine gemfile path, skipping "bundle install" and caching
+2025-06-12T11:01:37.4032190Z Took   0.00 seconds
+2025-06-12T11:01:37.4170844Z ##[group]Run gem install awesome_bot
+2025-06-12T11:01:37.4172037Z [36;1mgem install awesome_bot[0m
+2025-06-12T11:01:37.4245818Z shell: /usr/bin/bash -e {0}
+2025-06-12T11:01:37.4246786Z ##[endgroup]
+2025-06-12T11:01:37.8144209Z Successfully installed parallel-1.20.1
+2025-06-12T11:01:37.8146692Z Successfully installed awesome_bot-1.20.0
+2025-06-12T11:01:37.8148577Z 2 gems installed
+2025-06-12T11:01:37.8250745Z ##[group]Run awesome_bot ./*.md ./*.sh --allow-dupe --request-delay 0.4 --white-list https://opensea.io,https://linux.die.net/man/1/tput,https://etherscan.io
+2025-06-12T11:01:37.8254574Z [36;1mawesome_bot ./*.md ./*.sh --allow-dupe --request-delay 0.4 --white-list https://opensea.io,https://linux.die.net/man/1/tput,https://etherscan.io[0m
+2025-06-12T11:01:37.8312314Z shell: /usr/bin/bash -e {0}
+2025-06-12T11:01:37.8313223Z ##[endgroup]
+2025-06-12T11:02:07.2339357Z > Checking links in ./README.md
+2025-06-12T11:02:07.2339922Z > Will allow duplicate links
+2025-06-12T11:02:07.2340320Z > Will delay each request by 0.4 seconds
+2025-06-12T11:02:07.2341186Z > White list links matching: https://opensea.io, https://linux.die.net/man/1/tput, https://etherscan.io 
+2025-06-12T11:02:07.2342064Z Links to check: 48, 7 white listed, 33 unique
+2025-06-12T11:02:07.2342833Z   01. https://github.com/pcaversaccio/safe-tx-hashes-util/actions/workflows/checks.yml/badge.svg 
+2025-06-12T11:02:07.2343939Z   02. https://github.com/pcaversaccio/safe-tx-hashes-util/actions/workflows/checks.yml 
+2025-06-12T11:02:07.2344693Z   03. https://img.shields.io/badge/License-AGPL--3.0--only-blue 
+2025-06-12T11:02:07.2345052Z   04. https://www.gnu.org/licenses/agpl-3.0 
+2025-06-12T11:02:07.2345865Z   05. https://docs.safe.global/core-api/transaction-service-overview 
+2025-06-12T11:02:07.2346735Z   06. https://eips.ethereum.org/EIPS/eip-712 
+2025-06-12T11:02:07.2347054Z   07. https://tails.net 
+2025-06-12T11:02:07.2347294Z   08. https://www.qubes-os.org 
+2025-06-12T11:02:07.2347799Z   09. https://help.safe.global/en/articles/276344-how-to-verify-safe-wallet-transactions-on-a-hardware-wallet 
+2025-06-12T11:02:07.2348555Z   10. https://help.safe.global/en/articles/276343-how-to-perform-basic-transactions-checks-on-safe-wallet 
+2025-06-12T11:02:07.2349203Z   11. https://howtomultisig.com 
+2025-06-12T11:02:07.2349521Z   12. https://github.com/foundry-rs/foundry/tree/master/crates/cast 
+2025-06-12T11:02:07.2349938Z   13. https://github.com/foundry-rs/foundry/tree/master/crates/chisel 
+2025-06-12T11:02:07.2350350Z   14. https://getfoundry.sh/introduction/installation/ 
+2025-06-12T11:02:07.2350725Z   15. https://github.com/foundry-rs/foundry/releases/tag/v1.2.2 
+2025-06-12T11:02:07.2351207Z   16. https://raw.githubusercontent.com/pcaversaccio/safe-tx-hashes-util/main/install.sh 
+2025-06-12T11:02:07.2351617Z   17. https://no-color.org 
+2025-06-12T11:02:07.2351849Z   18. https://force-color.org 
+2025-06-12T11:02:07.2352118Z   19. https://tldp.org/LDP/abs/html/bashver4.html 
+2025-06-12T11:02:07.2352706Z   20. https://brew.sh 
+2025-06-12T11:02:07.2353027Z   21. https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh 
+2025-06-12T11:02:07.2353712Z   22. https://github.com/safe-global/safe-smart-account/blob/bdcfce3a76c4d1dfb256ac2ca971be7cfd6e493a/contracts/Safe.sol#L372-L379 
+2025-06-12T11:02:07.2354434Z   23. https://github.com/pcaversaccio/zksync-emergency-upgrades/blob/main/safe_hashes.sh 
+2025-06-12T11:02:07.2354860Z   24. https://github.com/foundry-rs/foundry 
+2025-06-12T11:02:07.2355726Z   25. https://www.ledger.com/academy/topics/ledgersolutions/ledger-wallets-secure-screen-security-model 
+2025-06-12T11:02:07.2356305Z   26. https://safeutils.openzeppelin.com 
+2025-06-12T11:02:07.2356626Z   27. https://github.com/OpenZeppelin/safe-utils 
+2025-06-12T11:02:07.2356926Z   28. https://github.com/josepchetrit12 
+2025-06-12T11:02:07.2357200Z   29. https://github.com/xaler5 
+2025-06-12T11:02:07.2357581Z   30. https://github.com/pcaversaccio/safe-tx-hashes-util/blob/main/safe_hashes.sh 
+2025-06-12T11:02:07.2357979Z   31. https://app.safe.global 
+2025-06-12T11:02:07.2358381Z   32. https://docs.safe.global/core-api/transaction-service-reference/mainnet#List-a-Safe 
+2025-06-12T11:02:07.2359213Z   33. https://safe-transaction-arbitrum.safe.global/api/v2/safes/0xB24A3AA250E209bC95A4a9afFDF10c6D099B3d34/multisig-transactions/?trusted=false&nonce=4 
+2025-06-12T11:02:07.2360134Z Checking URLs: ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+2025-06-12T11:02:07.2360775Z Checking white listed URLs: xxxx✓
+2025-06-12T11:02:07.2360967Z 
+2025-06-12T11:02:07.2361050Z > White listed:
+2025-06-12T11:02:07.2361304Z   1. [L036] 403 https://etherscan.io/inputdatadecoder  
+2025-06-12T11:02:07.2361622Z   2. [L135] 403 https://linux.die.net/man/1/tput  
+2025-06-12T11:02:07.2361910Z   3. [L452] 403 https://opensea.io/tos  
+2025-06-12T11:02:07.2362188Z   4. [L452] 403 https://opensea.io/privacy  
+2025-06-12T11:02:07.2362606Z   5. [L529] 200 https://etherscan.io/address/0xe9Fa0c8B5d7F79DeC36D3F448B1Ac4cEdedE4e69  
+2025-06-12T11:02:07.2363003Z No issues :-)
+2025-06-12T11:02:07.2363118Z 
+2025-06-12T11:02:07.2363232Z Wrote results to ab-results-.-README.md.json
+2025-06-12T11:02:07.2363624Z Wrote markdown table results to ab-results-.-README.md-markdown-table.json
+2025-06-12T11:02:07.2363992Z > Checking links in ./install.sh
+2025-06-12T11:02:07.2364230Z > Will allow duplicate links
+2025-06-12T11:02:07.2364463Z > Will delay each request by 0.4 seconds
+2025-06-12T11:02:07.2364924Z > White list links matching: https://opensea.io, https://linux.die.net/man/1/tput, https://etherscan.io 
+2025-06-12T11:02:07.2365587Z Links to check: 5, 0 white listed, 4 unique
+2025-06-12T11:02:07.2365884Z   1. https://no-color.org 
+2025-06-12T11:02:07.2366126Z   2. https://force-color.org 
+2025-06-12T11:02:07.2366520Z   3. https://raw.githubusercontent.com/pcaversaccio/safe-tx-hashes-util/main/install.sh 
+2025-06-12T11:02:07.2367229Z   4. https://web.archive.org/web/20250209133823/https://www.idontplaydarts.com/2016/04/detecting-curl-pipe-bash-server-side/ 
+2025-06-12T11:02:07.2367801Z Checking URLs: ✓✓✓✓
+2025-06-12T11:02:07.2367993Z No issues :-)
+2025-06-12T11:02:07.2368099Z 
+2025-06-12T11:02:07.2368216Z Wrote results to ab-results-.-install.sh.json
+2025-06-12T11:02:07.2368625Z Wrote markdown table results to ab-results-.-install.sh-markdown-table.json
+2025-06-12T11:02:07.2369008Z > Checking links in ./safe_hashes.sh
+2025-06-12T11:02:07.2369252Z > Will allow duplicate links
+2025-06-12T11:02:07.2369496Z > Will delay each request by 0.4 seconds
+2025-06-12T11:02:07.2369971Z > White list links matching: https://opensea.io, https://linux.die.net/man/1/tput, https://etherscan.io 
+2025-06-12T11:02:07.2370467Z Links to check: 56, 0 white listed, 55 unique
+2025-06-12T11:02:07.2370734Z   01. https://no-color.org 
+2025-06-12T11:02:07.2370965Z   02. https://force-color.org 
+2025-06-12T11:02:07.2371518Z   03. https://github.com/safe-global/safe-smart-account/blob/a0a1d4292006e26c4dbd52282f4c932e1ffca40f/contracts/Safe.sol#L54-L57 
+2025-06-12T11:02:07.2372555Z   04. https://github.com/safe-global/safe-smart-account/blob/703dde2ea9882a35762146844d5cfbeeec73e36f/contracts/GnosisSafe.sol#L20-L23 
+2025-06-12T11:02:07.2373508Z   05. https://github.com/safe-global/safe-smart-account/blob/a0a1d4292006e26c4dbd52282f4c932e1ffca40f/contracts/Safe.sol#L59-L62 
+2025-06-12T11:02:07.2374442Z   06. https://github.com/safe-global/safe-smart-account/blob/427d6f7e779431333c54bcb4d4cde31e4d57ce96/contracts/GnosisSafe.sol#L25-L28 
+2025-06-12T11:02:07.2375692Z   07. https://github.com/safe-global/safe-smart-account/blob/febab5e4e859e6e65914f17efddee415e4992961/contracts/libraries/SignMessageLib.sol#L12-L13 
+2025-06-12T11:02:07.2376798Z   08. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.3.0/multi_send_call_only.json#L7 
+2025-06-12T11:02:07.2377863Z   09. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.3.0/multi_send_call_only.json#L11 
+2025-06-12T11:02:07.2378942Z   10. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.3.0/multi_send_call_only.json#L15 
+2025-06-12T11:02:07.2380006Z   11. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.4.1/multi_send_call_only.json#L7 
+2025-06-12T11:02:07.2381218Z   12. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.4.1/multi_send_call_only.json#L11 
+2025-06-12T11:02:07.2382270Z   13. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.4.1/safe_migration.json#L7 
+2025-06-12T11:02:07.2383282Z   14. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.4.1/safe_migration.json#L11 
+2025-06-12T11:02:07.2384284Z   15. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.3.0/sign_message_lib.json#L7 
+2025-06-12T11:02:07.2385528Z   16. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.3.0/sign_message_lib.json#L11 
+2025-06-12T11:02:07.2386560Z   17. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.3.0/sign_message_lib.json#L15 
+2025-06-12T11:02:07.2387589Z   18. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.4.1/sign_message_lib.json#L7 
+2025-06-12T11:02:07.2388592Z   19. https://github.com/safe-global/safe-deployments/blob/cc1ac692a5fcc70696cb66bb94d1c2cad3ec68ee/src/assets/v1.4.1/sign_message_lib.json#L11 
+2025-06-12T11:02:07.2389843Z   20. https://github.com/safe-global/safe-transaction-service/blob/0e6da1d19cec56f8e2834e6159f2d25733c64843/safe_transaction_service/contracts/management/commands/setup_safe_contracts.py#L15-L19 
+2025-06-12T11:02:07.2390896Z   21. https://docs.safe.global/advanced/smart-account-supported-networks?service=Transaction+Service 
+2025-06-12T11:02:07.2391441Z   22. https://safe-transaction-arbitrum.safe.global 
+2025-06-12T11:02:07.2391812Z   23. https://safe-transaction-aurora.safe.global 
+2025-06-12T11:02:07.2392189Z   24. https://safe-transaction-avalanche.safe.global 
+2025-06-12T11:02:07.2392546Z   25. https://safe-transaction-base.safe.global 
+2025-06-12T11:02:07.2392924Z   26. https://safe-transaction-base-sepolia.safe.global 
+2025-06-12T11:02:07.2393308Z   27. https://safe-transaction-berachain.safe.global 
+2025-06-12T11:02:07.2393674Z   28. https://safe-transaction-bsc.safe.global 
+2025-06-12T11:02:07.2394020Z   29. https://safe-transaction-celo.safe.global 
+2025-06-12T11:02:07.2394373Z   30. https://safe-transaction-mainnet.safe.global 
+2025-06-12T11:02:07.2394753Z   31. https://safe-transaction-gnosis-chain.safe.global 
+2025-06-12T11:02:07.2395316Z   32. https://safe-transaction-chiado.safe.global 
+2025-06-12T11:02:07.2395683Z   33. https://safe-transaction-hemi.safe.global 
+2025-06-12T11:02:07.2396163Z   34. https://safe-transaction-ink.safe.global 
+2025-06-12T11:02:07.2396505Z   35. https://safe-transaction-lens.safe.global 
+2025-06-12T11:02:07.2396847Z   36. https://safe-transaction-linea.safe.global 
+2025-06-12T11:02:07.2397199Z   37. https://safe-transaction-mantle.safe.global 
+2025-06-12T11:02:07.2397559Z   38. https://safe-transaction-optimism.safe.global 
+2025-06-12T11:02:07.2397920Z   39. https://safe-transaction-polygon.safe.global 
+2025-06-12T11:02:07.2398281Z   40. https://safe-transaction-zkevm.safe.global 
+2025-06-12T11:02:07.2398625Z   41. https://safe-transaction-scroll.safe.global 
+2025-06-12T11:02:07.2398983Z   42. https://safe-transaction-sepolia.safe.global 
+2025-06-12T11:02:07.2399326Z   43. https://safe-transaction-sonic.safe.global 
+2025-06-12T11:02:07.2399681Z   44. https://safe-transaction-unichain.safe.global 
+2025-06-12T11:02:07.2400048Z   45. https://safe-transaction-worldchain.safe.global 
+2025-06-12T11:02:07.2400414Z   46. https://safe-transaction-xlayer.safe.global 
+2025-06-12T11:02:07.2400772Z   47. https://safe-transaction-zksync.safe.global 
+2025-06-12T11:02:07.2401164Z   48. https://github.com/safe-global/safe-smart-account/pull/264 
+2025-06-12T11:02:07.2401622Z   49. https://eips.ethereum.org/EIPS/eip-712#definition-of-encodedata 
+2025-06-12T11:02:42.6110884Z   50. https://github.com/safe-global/safe-smart-account/pull/90 
+2025-06-12T11:02:42.6112266Z   51. https://github.com/safe-global/safe-smart-account/blob/bdcfce3a76c4d1dfb256ac2ca971be7cfd6e493a/contracts/Safe.sol#L372-L379 
+2025-06-12T11:02:42.6113840Z   52. https://github.com/safe-global/safe-smart-account/blob/bdcfce3a76c4d1dfb256ac2ca971be7cfd6e493a/contracts/Safe.sol#L108-L143 
+2025-06-12T11:02:42.6116971Z   53. https://github.com/safe-global/safe-smart-account/blob/bdcfce3a76c4d1dfb256ac2ca971be7cfd6e493a/contracts/Safe.sol#L318-L323 
+2025-06-12T11:02:42.6118459Z   54. https://github.com/safe-global/safe-smart-account/blob/34359e8305d618b7d74e39ed370a6b59ab14f827/contracts/libraries/Enum.sol 
+2025-06-12T11:02:42.6119478Z   55. https://eips.ethereum.org/EIPS/eip-712 
+2025-06-12T11:02:42.6120471Z Checking URLs: ✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓✓
+2025-06-12T11:02:42.6121012Z No issues :-)
+2025-06-12T11:02:42.6121183Z 
+2025-06-12T11:02:42.6121375Z Wrote results to ab-results-.-safe_hashes.sh.json
+2025-06-12T11:02:42.6190396Z Wrote markdown table results to ab-results-.-safe_hashes.sh-markdown-table.json
+2025-06-12T11:02:42.6190980Z 
+2025-06-12T11:02:42.6191176Z Summary
+2025-06-12T11:02:42.6191602Z      ./README.md: ✓
+2025-06-12T11:02:42.6191932Z     ./install.sh: ✓
+2025-06-12T11:02:42.6192260Z ./safe_hashes.sh: ✓
+2025-06-12T11:02:42.6270711Z Post job cleanup.
+2025-06-12T11:02:42.7205778Z [command]/usr/bin/git version
+2025-06-12T11:02:42.7242917Z git version 2.49.0
+2025-06-12T11:02:42.7285883Z Temporarily overriding HOME='/home/runner/work/_temp/fcff4fd8-df44-423a-84bf-37d862e65da1' before making global git config changes
+2025-06-12T11:02:42.7287111Z Adding repository directory to the temporary git global config as a safe directory
+2025-06-12T11:02:42.7291506Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:02:42.7328060Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-06-12T11:02:42.7360063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-06-12T11:02:42.7582437Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-06-12T11:02:42.7603205Z http.https://github.com/.extraheader
+2025-06-12T11:02:42.7615887Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2025-06-12T11:02:42.7646605Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-06-12T11:02:42.7980234Z Cleaning up orphan processes

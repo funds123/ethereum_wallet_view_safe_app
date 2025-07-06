@@ -1,0 +1,199 @@
+﻿2025-06-12T11:01:34.9157183Z Current runner version: '2.325.0'
+2025-06-12T11:01:34.9182068Z ##[group]Runner Image Provisioner
+2025-06-12T11:01:34.9183024Z Hosted Compute Agent
+2025-06-12T11:01:34.9183568Z Version: 20250529.345
+2025-06-12T11:01:34.9184122Z Commit: 22237e57af968c281070ffa8ed912c1b754f9a23
+2025-06-12T11:01:34.9184864Z Build Date: 2025-05-29T20:18:30Z
+2025-06-12T11:01:34.9185417Z ##[endgroup]
+2025-06-12T11:01:34.9185968Z ##[group]Operating System
+2025-06-12T11:01:34.9186574Z Ubuntu
+2025-06-12T11:01:34.9187016Z 24.04.2
+2025-06-12T11:01:34.9187478Z LTS
+2025-06-12T11:01:34.9187917Z ##[endgroup]
+2025-06-12T11:01:34.9188444Z ##[group]Runner Image
+2025-06-12T11:01:34.9189006Z Image: ubuntu-24.04
+2025-06-12T11:01:34.9189563Z Version: 20250602.3.0
+2025-06-12T11:01:34.9190822Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20250602.3/images/ubuntu/Ubuntu2404-Readme.md
+2025-06-12T11:01:34.9192336Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20250602.3
+2025-06-12T11:01:34.9193374Z ##[endgroup]
+2025-06-12T11:01:34.9194439Z ##[group]GITHUB_TOKEN Permissions
+2025-06-12T11:01:34.9196402Z Contents: read
+2025-06-12T11:01:34.9196920Z Metadata: read
+2025-06-12T11:01:34.9197449Z Packages: read
+2025-06-12T11:01:34.9198043Z ##[endgroup]
+2025-06-12T11:01:34.9200448Z Secret source: Actions
+2025-06-12T11:01:34.9201158Z Prepare workflow directory
+2025-06-12T11:01:34.9626753Z Prepare all required actions
+2025-06-12T11:01:34.9679399Z Getting action download info
+2025-06-12T11:01:35.7535558Z ##[group]Download immutable action package 'actions/checkout@v4'
+2025-06-12T11:01:35.7536966Z Version: 4.2.2
+2025-06-12T11:01:35.7538416Z Digest: sha256:ccb2698953eaebd21c7bf6268a94f9c26518a7e38e27e0b83c1fe1ad049819b1
+2025-06-12T11:01:35.7540325Z Source commit SHA: 11bd71901bbe5b1630ceea73d27597364c9af683
+2025-06-12T11:01:35.7541443Z ##[endgroup]
+2025-06-12T11:01:35.8448103Z Download action repository 'codespell-project/actions-codespell@v2' (SHA:406322ec52dd7b488e48c1c4b82e2a8b3a1bf630)
+2025-06-12T11:01:36.1538421Z Complete job name: codespell (ubuntu-latest)
+2025-06-12T11:01:36.2141840Z ##[group]Build container for action use: '/home/runner/work/_actions/codespell-project/actions-codespell/v2/Dockerfile'.
+2025-06-12T11:01:36.2204435Z ##[command]/usr/bin/docker build -t 55feee:f0bcf7e4300742efaeccb78ce57b66fa -f "/home/runner/work/_actions/codespell-project/actions-codespell/v2/Dockerfile" "/home/runner/work/_actions/codespell-project/actions-codespell/v2"
+2025-06-12T11:01:36.6013945Z #0 building with "default" instance using docker driver
+2025-06-12T11:01:36.6015017Z 
+2025-06-12T11:01:36.6015955Z #1 [internal] load build definition from Dockerfile
+2025-06-12T11:01:36.6017418Z #1 transferring dockerfile: 309B done
+2025-06-12T11:01:36.6018714Z #1 DONE 0.0s
+2025-06-12T11:01:36.6019157Z 
+2025-06-12T11:01:36.6020189Z #2 [auth] library/python:pull token for registry-1.docker.io
+2025-06-12T11:01:36.7508271Z #2 DONE 0.0s
+2025-06-12T11:01:36.7508727Z 
+2025-06-12T11:01:36.7509161Z #3 [internal] load metadata for docker.io/library/python:3.8-alpine
+2025-06-12T11:01:36.9827248Z #3 DONE 0.5s
+2025-06-12T11:01:37.1107987Z 
+2025-06-12T11:01:37.1108519Z #4 [internal] load .dockerignore
+2025-06-12T11:01:37.1109006Z #4 transferring context: 2B done
+2025-06-12T11:01:37.1109280Z #4 DONE 0.0s
+2025-06-12T11:01:37.1109453Z 
+2025-06-12T11:01:37.1109566Z #5 [internal] load build context
+2025-06-12T11:01:37.1110096Z #5 transferring context: 7.81kB done
+2025-06-12T11:01:37.1110389Z #5 DONE 0.0s
+2025-06-12T11:01:37.1110528Z 
+2025-06-12T11:01:37.1110923Z #6 [1/3] FROM docker.io/library/python:3.8-alpine@sha256:3d93b1f77efce339aa77db726656872517b0d67837989aa7c4b35bd5ae7e81ba
+2025-06-12T11:01:37.1111752Z #6 resolve docker.io/library/python:3.8-alpine@sha256:3d93b1f77efce339aa77db726656872517b0d67837989aa7c4b35bd5ae7e81ba 0.0s done
+2025-06-12T11:01:37.1112474Z #6 sha256:86e037ebf8b67184256b8126401150c6d34e6d9977b5f320cb4a52e91e31fc41 0B / 247B 0.1s
+2025-06-12T11:01:37.1113399Z #6 sha256:3d93b1f77efce339aa77db726656872517b0d67837989aa7c4b35bd5ae7e81ba 10.29kB / 10.29kB done
+2025-06-12T11:01:37.1115029Z #6 sha256:9f956f4ecf00137962b8da05d2ced2181cf22e23036a81daa61610e16ddd1078 1.73kB / 1.73kB done
+2025-06-12T11:01:37.1116172Z #6 sha256:cd39247b02f92df84605637e0f1b7887434169aca105b8ee9cbcd2dbfc988ed5 4.95kB / 4.95kB done
+2025-06-12T11:01:37.2165693Z #6 sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170 0B / 3.62MB 0.1s
+2025-06-12T11:01:37.2166518Z #6 sha256:bbd039b2f2dc0cbe5a1fb925d1006dc58892cd76b385af7243c1d668d7ce2491 455.12kB / 455.12kB 0.1s done
+2025-06-12T11:01:37.2167191Z #6 sha256:2fe9ed713579c200eb3576e25f4604247c6b5d36482a5bb477de3c8339274f0f 6.29MB / 14.22MB 0.1s
+2025-06-12T11:01:37.2167840Z #6 sha256:86e037ebf8b67184256b8126401150c6d34e6d9977b5f320cb4a52e91e31fc41 247B / 247B 0.1s done
+2025-06-12T11:01:37.2168473Z #6 sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170 3.62MB / 3.62MB 0.1s done
+2025-06-12T11:01:37.2169127Z #6 sha256:2fe9ed713579c200eb3576e25f4604247c6b5d36482a5bb477de3c8339274f0f 14.22MB / 14.22MB 0.1s done
+2025-06-12T11:01:37.2170032Z #6 extracting sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170 0.1s done
+2025-06-12T11:01:37.3563623Z #6 extracting sha256:bbd039b2f2dc0cbe5a1fb925d1006dc58892cd76b385af7243c1d668d7ce2491 0.1s done
+2025-06-12T11:01:37.5189636Z #6 extracting sha256:2fe9ed713579c200eb3576e25f4604247c6b5d36482a5bb477de3c8339274f0f
+2025-06-12T11:01:38.2348134Z #6 extracting sha256:2fe9ed713579c200eb3576e25f4604247c6b5d36482a5bb477de3c8339274f0f 0.7s done
+2025-06-12T11:01:38.2349528Z #6 extracting sha256:86e037ebf8b67184256b8126401150c6d34e6d9977b5f320cb4a52e91e31fc41
+2025-06-12T11:01:38.4599306Z #6 extracting sha256:86e037ebf8b67184256b8126401150c6d34e6d9977b5f320cb4a52e91e31fc41 done
+2025-06-12T11:01:38.4600354Z #6 DONE 1.3s
+2025-06-12T11:01:38.4600549Z 
+2025-06-12T11:01:38.4601274Z #7 [2/3] COPY LICENSE         README.md         entrypoint.sh         codespell-problem-matcher/codespell-matcher.json         requirements.txt         /code/
+2025-06-12T11:01:38.4602299Z #7 DONE 0.0s
+2025-06-12T11:01:38.4602740Z 
+2025-06-12T11:01:38.4602896Z #8 [3/3] RUN pip install -r /code/requirements.txt
+2025-06-12T11:01:40.1056052Z #8 1.796 Collecting codespell[toml]>=2.2.4
+2025-06-12T11:01:40.4203292Z #8 2.111   Downloading codespell-2.4.1-py3-none-any.whl (344 kB)
+2025-06-12T11:01:40.5228620Z #8 2.171      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 344.5/344.5 kB 5.9 MB/s eta 0:00:00
+2025-06-12T11:01:40.5229259Z #8 2.213 Collecting tomli
+2025-06-12T11:01:40.6662354Z #8 2.249   Downloading tomli-2.2.1-py3-none-any.whl (14 kB)
+2025-06-12T11:01:40.6663041Z #8 2.295 Installing collected packages: tomli, codespell
+2025-06-12T11:01:40.6663722Z #8 2.357 Successfully installed codespell-2.4.1 tomli-2.2.1
+2025-06-12T11:01:40.8721513Z #8 2.357 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+2025-06-12T11:01:40.8724036Z #8 2.449 
+2025-06-12T11:01:40.8724494Z #8 2.449 [notice] A new release of pip is available: 23.0.1 -> 25.0.1
+2025-06-12T11:01:40.8725105Z #8 2.449 [notice] To update, run: pip install --upgrade pip
+2025-06-12T11:01:40.8725569Z #8 DONE 2.6s
+2025-06-12T11:01:41.0249674Z 
+2025-06-12T11:01:41.0250426Z #9 exporting to image
+2025-06-12T11:01:41.0253087Z #9 exporting layers
+2025-06-12T11:01:41.1533700Z #9 exporting layers 0.3s done
+2025-06-12T11:01:41.1831838Z #9 writing image sha256:e956180a8cfb714b1043f9682f8b770280ad1c0e8625411613958fb39ccf5bac done
+2025-06-12T11:01:41.1833170Z #9 naming to docker.io/library/55feee:f0bcf7e4300742efaeccb78ce57b66fa done
+2025-06-12T11:01:41.1833833Z #9 DONE 0.3s
+2025-06-12T11:01:41.1895226Z ##[endgroup]
+2025-06-12T11:01:41.2155279Z ##[group]Run actions/checkout@v4
+2025-06-12T11:01:41.2155870Z with:
+2025-06-12T11:01:41.2156106Z   repository: pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:41.2156618Z   token: ***
+2025-06-12T11:01:41.2156839Z   ssh-strict: true
+2025-06-12T11:01:41.2157297Z   ssh-user: git
+2025-06-12T11:01:41.2157493Z   persist-credentials: true
+2025-06-12T11:01:41.2157703Z   clean: true
+2025-06-12T11:01:41.2157900Z   sparse-checkout-cone-mode: true
+2025-06-12T11:01:41.2158121Z   fetch-depth: 1
+2025-06-12T11:01:41.2158297Z   fetch-tags: false
+2025-06-12T11:01:41.2158482Z   show-progress: true
+2025-06-12T11:01:41.2158661Z   lfs: false
+2025-06-12T11:01:41.2158828Z   submodules: false
+2025-06-12T11:01:41.2159007Z   set-safe-directory: true
+2025-06-12T11:01:41.2159454Z ##[endgroup]
+2025-06-12T11:01:41.3282019Z Syncing repository: pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:41.3283271Z ##[group]Getting Git version info
+2025-06-12T11:01:41.3283754Z Working directory is '/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util'
+2025-06-12T11:01:41.3284330Z [command]/usr/bin/git version
+2025-06-12T11:01:41.3300742Z git version 2.49.0
+2025-06-12T11:01:41.3326595Z ##[endgroup]
+2025-06-12T11:01:41.3349353Z Temporarily overriding HOME='/home/runner/work/_temp/01eba519-ea58-49ac-9c4d-055fe5e59d55' before making global git config changes
+2025-06-12T11:01:41.3350537Z Adding repository directory to the temporary git global config as a safe directory
+2025-06-12T11:01:41.3355621Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:41.3394398Z Deleting the contents of '/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util'
+2025-06-12T11:01:41.3397987Z ##[group]Initializing the repository
+2025-06-12T11:01:41.3402527Z [command]/usr/bin/git init /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:41.3476522Z hint: Using 'master' as the name for the initial branch. This default branch name
+2025-06-12T11:01:41.3477728Z hint: is subject to change. To configure the initial branch name to use in all
+2025-06-12T11:01:41.3478684Z hint: of your new repositories, which will suppress this warning, call:
+2025-06-12T11:01:41.3479279Z hint:
+2025-06-12T11:01:41.3479706Z hint: 	git config --global init.defaultBranch <name>
+2025-06-12T11:01:41.3480428Z hint:
+2025-06-12T11:01:41.3480896Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2025-06-12T11:01:41.3481700Z hint: 'development'. The just-created branch can be renamed via this command:
+2025-06-12T11:01:41.3482301Z hint:
+2025-06-12T11:01:41.3482612Z hint: 	git branch -m <name>
+2025-06-12T11:01:41.3483120Z Initialized empty Git repository in /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util/.git/
+2025-06-12T11:01:41.3493924Z [command]/usr/bin/git remote add origin https://github.com/pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:41.3529023Z ##[endgroup]
+2025-06-12T11:01:41.3529456Z ##[group]Disabling automatic garbage collection
+2025-06-12T11:01:41.3535908Z [command]/usr/bin/git config --local gc.auto 0
+2025-06-12T11:01:41.3566677Z ##[endgroup]
+2025-06-12T11:01:41.3567223Z ##[group]Setting up auth
+2025-06-12T11:01:41.3574358Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-06-12T11:01:41.3605750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-06-12T11:01:41.3902532Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-06-12T11:01:41.3935770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-06-12T11:01:41.4163605Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2025-06-12T11:01:41.4211437Z ##[endgroup]
+2025-06-12T11:01:41.4212161Z ##[group]Fetching the repository
+2025-06-12T11:01:41.4221187Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d19d44b0352829703b06237b061cb6132604b50:refs/remotes/origin/main
+2025-06-12T11:01:42.0101193Z From https://github.com/pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:42.0101902Z  * [new ref]         8d19d44b0352829703b06237b061cb6132604b50 -> origin/main
+2025-06-12T11:01:42.0128191Z ##[endgroup]
+2025-06-12T11:01:42.0128838Z ##[group]Determining the checkout info
+2025-06-12T11:01:42.0131189Z ##[endgroup]
+2025-06-12T11:01:42.0136344Z [command]/usr/bin/git sparse-checkout disable
+2025-06-12T11:01:42.0180771Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2025-06-12T11:01:42.0209684Z ##[group]Checking out the ref
+2025-06-12T11:01:42.0213948Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2025-06-12T11:01:42.0266453Z Switched to a new branch 'main'
+2025-06-12T11:01:42.0268746Z branch 'main' set up to track 'origin/main'.
+2025-06-12T11:01:42.0274722Z ##[endgroup]
+2025-06-12T11:01:42.0311484Z [command]/usr/bin/git log -1 --format=%H
+2025-06-12T11:01:42.0334926Z 8d19d44b0352829703b06237b061cb6132604b50
+2025-06-12T11:01:42.0538107Z ##[group]Run codespell-project/actions-codespell@v2
+2025-06-12T11:01:42.0538417Z with:
+2025-06-12T11:01:42.0538591Z   check_filenames: true
+2025-06-12T11:01:42.0538780Z   skip: ./.git
+2025-06-12T11:01:42.0538954Z ##[endgroup]
+2025-06-12T11:01:42.0634616Z ##[command]/usr/bin/docker run --name feeef0bcf7e4300742efaeccb78ce57b66fa_bcd4f1 --label 55feee --workdir /github/workspace --rm -e "INPUT_CHECK_FILENAMES" -e "INPUT_SKIP" -e "INPUT_CHECK_HIDDEN" -e "INPUT_EXCLUDE_FILE" -e "INPUT_BUILTIN" -e "INPUT_IGNORE_WORDS_FILE" -e "INPUT_IGNORE_WORDS_LIST" -e "INPUT_URI_IGNORE_WORDS_LIST" -e "INPUT_PATH" -e "INPUT_ONLY_WARN" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util":"/github/workspace" 55feee:f0bcf7e4300742efaeccb78ce57b66fa
+2025-06-12T11:01:42.2374753Z Running codespell on '' with the following options...
+2025-06-12T11:01:42.2375491Z Check filenames? 'true'
+2025-06-12T11:01:42.2375940Z Checking filenames
+2025-06-12T11:01:42.2376312Z Check hidden? ''
+2025-06-12T11:01:42.2376665Z Exclude file ''
+2025-06-12T11:01:42.2376979Z Skipping './.git'
+2025-06-12T11:01:42.2377320Z Builtin dictionaries ''
+2025-06-12T11:01:42.2377653Z Ignore words file ''
+2025-06-12T11:01:42.2378007Z Ignore words list ''
+2025-06-12T11:01:42.2378383Z Ignore URI words list ''
+2025-06-12T11:01:42.2378957Z Resulting CLI options  --check-filenames --skip ./.git
+2025-06-12T11:01:42.3928944Z 0
+2025-06-12T11:01:42.3981931Z Codespell found no problems
+2025-06-12T11:01:42.4828911Z Post job cleanup.
+2025-06-12T11:01:42.5789352Z [command]/usr/bin/git version
+2025-06-12T11:01:42.5827750Z git version 2.49.0
+2025-06-12T11:01:42.5872709Z Temporarily overriding HOME='/home/runner/work/_temp/abb373af-9331-482f-a408-fa4da0f6a915' before making global git config changes
+2025-06-12T11:01:42.5879089Z Adding repository directory to the temporary git global config as a safe directory
+2025-06-12T11:01:42.5880473Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:42.5921178Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-06-12T11:01:42.5957193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-06-12T11:01:42.6192297Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-06-12T11:01:42.6214298Z http.https://github.com/.extraheader
+2025-06-12T11:01:42.6226599Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2025-06-12T11:01:42.6258265Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-06-12T11:01:42.6617348Z Cleaning up orphan processes

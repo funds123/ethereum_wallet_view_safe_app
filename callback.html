@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Safe App Callback</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding: 2rem;
+      }
+      h1 {
+        color: green;
+      }
+    </style>
+    <script>
+      window.onload = () => {
+        const params = new URLSearchParams(window.location.search);
+        const txHash = params.get("txHash");
+        const msg = document.getElementById("message");
+
+        if (txHash) {
+          msg.innerText = `✅ Safe Setup Complete!\nTransaction Hash:\n${txHash}`;
+        } else {
+          msg.innerText = `❌ No transaction found. Please try again.`;
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <h1 id="message">Processing your Safe setup...</h1>
+  </body>
+</html>

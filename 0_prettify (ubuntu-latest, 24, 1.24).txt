@@ -1,0 +1,233 @@
+﻿2025-06-12T11:01:35.3981045Z Current runner version: '2.325.0'
+2025-06-12T11:01:35.4004482Z ##[group]Runner Image Provisioner
+2025-06-12T11:01:35.4005666Z Hosted Compute Agent
+2025-06-12T11:01:35.4006193Z Version: 20250529.345
+2025-06-12T11:01:35.4006784Z Commit: 22237e57af968c281070ffa8ed912c1b754f9a23
+2025-06-12T11:01:35.4007526Z Build Date: 2025-05-29T20:18:30Z
+2025-06-12T11:01:35.4008077Z ##[endgroup]
+2025-06-12T11:01:35.4008620Z ##[group]Operating System
+2025-06-12T11:01:35.4009329Z Ubuntu
+2025-06-12T11:01:35.4009834Z 24.04.2
+2025-06-12T11:01:35.4010261Z LTS
+2025-06-12T11:01:35.4010754Z ##[endgroup]
+2025-06-12T11:01:35.4011220Z ##[group]Runner Image
+2025-06-12T11:01:35.4011778Z Image: ubuntu-24.04
+2025-06-12T11:01:35.4012307Z Version: 20250602.3.0
+2025-06-12T11:01:35.4013345Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20250602.3/images/ubuntu/Ubuntu2404-Readme.md
+2025-06-12T11:01:35.4014793Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20250602.3
+2025-06-12T11:01:35.4015779Z ##[endgroup]
+2025-06-12T11:01:35.4016822Z ##[group]GITHUB_TOKEN Permissions
+2025-06-12T11:01:35.4018887Z Contents: read
+2025-06-12T11:01:35.4019591Z Metadata: read
+2025-06-12T11:01:35.4020070Z Packages: read
+2025-06-12T11:01:35.4020618Z ##[endgroup]
+2025-06-12T11:01:35.4022977Z Secret source: Actions
+2025-06-12T11:01:35.4023870Z Prepare workflow directory
+2025-06-12T11:01:35.4358564Z Prepare all required actions
+2025-06-12T11:01:35.4402265Z Getting action download info
+2025-06-12T11:01:35.9277853Z ##[group]Download immutable action package 'actions/checkout@v4'
+2025-06-12T11:01:35.9278798Z Version: 4.2.2
+2025-06-12T11:01:35.9280138Z Digest: sha256:ccb2698953eaebd21c7bf6268a94f9c26518a7e38e27e0b83c1fe1ad049819b1
+2025-06-12T11:01:35.9281249Z Source commit SHA: 11bd71901bbe5b1630ceea73d27597364c9af683
+2025-06-12T11:01:35.9281958Z ##[endgroup]
+2025-06-12T11:01:36.0050138Z ##[group]Download immutable action package 'actions/setup-node@v4'
+2025-06-12T11:01:36.0051008Z Version: 4.4.0
+2025-06-12T11:01:36.0051814Z Digest: sha256:9427cefe82346e992fb5b949e3569b39d537ae41aa3086483b14eceebfc16bc1
+2025-06-12T11:01:36.0052709Z Source commit SHA: 49933ea5288caeca8642d1e84afbd3f7d6820020
+2025-06-12T11:01:36.0053445Z ##[endgroup]
+2025-06-12T11:01:36.0935819Z ##[group]Download immutable action package 'actions/setup-go@v5'
+2025-06-12T11:01:36.0936547Z Version: 5.5.0
+2025-06-12T11:01:36.0937375Z Digest: sha256:f5eeb2233d0c6714b5236de9b44ad0b935014e15eeab3c28d73dc44c1c641ebb
+2025-06-12T11:01:36.0938359Z Source commit SHA: d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+2025-06-12T11:01:36.0938990Z ##[endgroup]
+2025-06-12T11:01:36.4784688Z Complete job name: prettify (ubuntu-latest, 24, 1.24)
+2025-06-12T11:01:36.5385918Z ##[group]Run actions/checkout@v4
+2025-06-12T11:01:36.5386869Z with:
+2025-06-12T11:01:36.5387306Z   repository: pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:36.5388021Z   token: ***
+2025-06-12T11:01:36.5388390Z   ssh-strict: true
+2025-06-12T11:01:36.5388774Z   ssh-user: git
+2025-06-12T11:01:36.5389315Z   persist-credentials: true
+2025-06-12T11:01:36.5389773Z   clean: true
+2025-06-12T11:01:36.5390169Z   sparse-checkout-cone-mode: true
+2025-06-12T11:01:36.5390624Z   fetch-depth: 1
+2025-06-12T11:01:36.5390991Z   fetch-tags: false
+2025-06-12T11:01:36.5391375Z   show-progress: true
+2025-06-12T11:01:36.5391797Z   lfs: false
+2025-06-12T11:01:36.5392185Z   submodules: false
+2025-06-12T11:01:36.5392581Z   set-safe-directory: true
+2025-06-12T11:01:36.5393275Z ##[endgroup]
+2025-06-12T11:01:36.6462157Z Syncing repository: pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:36.6463942Z ##[group]Getting Git version info
+2025-06-12T11:01:36.6464800Z Working directory is '/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util'
+2025-06-12T11:01:36.6465827Z [command]/usr/bin/git version
+2025-06-12T11:01:36.6521784Z git version 2.49.0
+2025-06-12T11:01:36.6548700Z ##[endgroup]
+2025-06-12T11:01:36.6564016Z Temporarily overriding HOME='/home/runner/work/_temp/6483f1f0-5ead-426a-95a1-caf8544de459' before making global git config changes
+2025-06-12T11:01:36.6577022Z Adding repository directory to the temporary git global config as a safe directory
+2025-06-12T11:01:36.6578702Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:36.6620249Z Deleting the contents of '/home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util'
+2025-06-12T11:01:36.6624035Z ##[group]Initializing the repository
+2025-06-12T11:01:36.6628979Z [command]/usr/bin/git init /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:36.6711022Z hint: Using 'master' as the name for the initial branch. This default branch name
+2025-06-12T11:01:36.6712313Z hint: is subject to change. To configure the initial branch name to use in all
+2025-06-12T11:01:36.6713504Z hint: of your new repositories, which will suppress this warning, call:
+2025-06-12T11:01:36.6714501Z hint:
+2025-06-12T11:01:36.6715085Z hint: 	git config --global init.defaultBranch <name>
+2025-06-12T11:01:36.6716056Z hint:
+2025-06-12T11:01:36.6716898Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2025-06-12T11:01:36.6718558Z hint: 'development'. The just-created branch can be renamed via this command:
+2025-06-12T11:01:36.6719660Z hint:
+2025-06-12T11:01:36.6720130Z hint: 	git branch -m <name>
+2025-06-12T11:01:36.6721226Z Initialized empty Git repository in /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util/.git/
+2025-06-12T11:01:36.6729052Z [command]/usr/bin/git remote add origin https://github.com/pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:36.6762646Z ##[endgroup]
+2025-06-12T11:01:36.6763417Z ##[group]Disabling automatic garbage collection
+2025-06-12T11:01:36.6766755Z [command]/usr/bin/git config --local gc.auto 0
+2025-06-12T11:01:36.6796281Z ##[endgroup]
+2025-06-12T11:01:36.6797464Z ##[group]Setting up auth
+2025-06-12T11:01:36.6803982Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-06-12T11:01:36.6834445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-06-12T11:01:36.7089425Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-06-12T11:01:36.7122512Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-06-12T11:01:36.7343783Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2025-06-12T11:01:36.7378170Z ##[endgroup]
+2025-06-12T11:01:36.7379440Z ##[group]Fetching the repository
+2025-06-12T11:01:36.7396249Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8d19d44b0352829703b06237b061cb6132604b50:refs/remotes/origin/main
+2025-06-12T11:01:37.3120728Z From https://github.com/pcaversaccio/safe-tx-hashes-util
+2025-06-12T11:01:37.3121875Z  * [new ref]         8d19d44b0352829703b06237b061cb6132604b50 -> origin/main
+2025-06-12T11:01:37.3152456Z ##[endgroup]
+2025-06-12T11:01:37.3153775Z ##[group]Determining the checkout info
+2025-06-12T11:01:37.3155290Z ##[endgroup]
+2025-06-12T11:01:37.3160641Z [command]/usr/bin/git sparse-checkout disable
+2025-06-12T11:01:37.3200442Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2025-06-12T11:01:37.3230432Z ##[group]Checking out the ref
+2025-06-12T11:01:37.3234889Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2025-06-12T11:01:37.3283743Z Switched to a new branch 'main'
+2025-06-12T11:01:37.3286553Z branch 'main' set up to track 'origin/main'.
+2025-06-12T11:01:37.3297084Z ##[endgroup]
+2025-06-12T11:01:37.3333542Z [command]/usr/bin/git log -1 --format=%H
+2025-06-12T11:01:37.3355306Z 8d19d44b0352829703b06237b061cb6132604b50
+2025-06-12T11:01:37.3622914Z ##[group]Run actions/setup-node@v4
+2025-06-12T11:01:37.3623850Z with:
+2025-06-12T11:01:37.3624244Z   node-version: 24
+2025-06-12T11:01:37.3624750Z   always-auth: false
+2025-06-12T11:01:37.3625260Z   check-latest: false
+2025-06-12T11:01:37.3626045Z   token: ***
+2025-06-12T11:01:37.3626468Z ##[endgroup]
+2025-06-12T11:01:37.5468096Z Attempting to download 24...
+2025-06-12T11:01:38.1481097Z Acquiring 24.2.0 - x64 from https://github.com/actions/node-versions/releases/download/24.2.0-15549907769/node-24.2.0-linux-x64.tar.gz
+2025-06-12T11:01:38.9886375Z Extracting ...
+2025-06-12T11:01:38.9993896Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/5d28d660-5b99-451c-bc01-5eba39d2eb61 -f /home/runner/work/_temp/98426dd0-b807-457c-9436-2286ad539305
+2025-06-12T11:01:40.1670407Z Adding to the cache ...
+2025-06-12T11:01:41.9067375Z ##[group]Environment details
+2025-06-12T11:01:42.1477310Z node: v24.2.0
+2025-06-12T11:01:42.1478109Z npm: 11.3.0
+2025-06-12T11:01:42.1478483Z yarn: 1.22.22
+2025-06-12T11:01:42.1479389Z ##[endgroup]
+2025-06-12T11:01:42.1654302Z ##[group]Run actions/setup-go@v5
+2025-06-12T11:01:42.1654574Z with:
+2025-06-12T11:01:42.1654739Z   go-version: 1.24
+2025-06-12T11:01:42.1654919Z   cache: false
+2025-06-12T11:01:42.1655090Z   check-latest: false
+2025-06-12T11:01:42.1655407Z   token: ***
+2025-06-12T11:01:42.1655599Z ##[endgroup]
+2025-06-12T11:01:42.3273220Z Setup go version spec 1.24
+2025-06-12T11:01:42.3326686Z Attempting to download 1.24...
+2025-06-12T11:01:42.8672988Z matching 1.24...
+2025-06-12T11:01:42.8682231Z Acquiring 1.24.4 from https://github.com/actions/go-versions/releases/download/1.24.4-15482447176/go-1.24.4-linux-x64.tar.gz
+2025-06-12T11:01:43.7941127Z Extracting Go...
+2025-06-12T11:01:43.8092939Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/b4d45586-9bc6-43d2-b1a6-4cb6955856de -f /home/runner/work/_temp/ae037e16-9e36-471a-9522-6d747f8d3247
+2025-06-12T11:01:45.5690285Z Successfully extracted go to /home/runner/work/_temp/b4d45586-9bc6-43d2-b1a6-4cb6955856de
+2025-06-12T11:01:45.5690884Z Adding to the cache ...
+2025-06-12T11:01:50.1579042Z Successfully cached go to /opt/hostedtoolcache/go/1.24.4/x64
+2025-06-12T11:01:50.1582197Z Added go to the path
+2025-06-12T11:01:50.1585108Z Successfully set up Go version 1.24
+2025-06-12T11:01:50.1763532Z go version go1.24.4 linux/amd64
+2025-06-12T11:01:50.1763903Z 
+2025-06-12T11:01:50.1764319Z ##[group]go env
+2025-06-12T11:01:50.3185705Z AR='ar'
+2025-06-12T11:01:50.3186139Z CC='gcc'
+2025-06-12T11:01:50.3186500Z CGO_CFLAGS='-O2 -g'
+2025-06-12T11:01:50.3186858Z CGO_CPPFLAGS=''
+2025-06-12T11:01:50.3187211Z CGO_CXXFLAGS='-O2 -g'
+2025-06-12T11:01:50.3187525Z CGO_ENABLED='1'
+2025-06-12T11:01:50.3187869Z CGO_FFLAGS='-O2 -g'
+2025-06-12T11:01:50.3188263Z CGO_LDFLAGS='-O2 -g'
+2025-06-12T11:01:50.3188583Z CXX='g++'
+2025-06-12T11:01:50.3188873Z GCCGO='gccgo'
+2025-06-12T11:01:50.3189781Z GO111MODULE=''
+2025-06-12T11:01:50.3190192Z GOAMD64='v1'
+2025-06-12T11:01:50.3190471Z GOARCH='amd64'
+2025-06-12T11:01:50.3190775Z GOAUTH='netrc'
+2025-06-12T11:01:50.3191298Z GOBIN=''
+2025-06-12T11:01:50.3272765Z GOCACHE='/home/runner/.cache/go-build'
+2025-06-12T11:01:50.3273285Z GOCACHEPROG=''
+2025-06-12T11:01:50.3273671Z GODEBUG=''
+2025-06-12T11:01:50.3274184Z GOENV='/home/runner/.config/go/env'
+2025-06-12T11:01:50.3274702Z GOEXE=''
+2025-06-12T11:01:50.3275002Z GOEXPERIMENT=''
+2025-06-12T11:01:50.3275325Z GOFIPS140='off'
+2025-06-12T11:01:50.3275621Z GOFLAGS=''
+2025-06-12T11:01:50.3276924Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1401177321=/tmp/go-build -gno-record-gcc-switches'
+2025-06-12T11:01:50.3277989Z GOHOSTARCH='amd64'
+2025-06-12T11:01:50.3278298Z GOHOSTOS='linux'
+2025-06-12T11:01:50.3278625Z GOINSECURE=''
+2025-06-12T11:01:50.3278952Z GOMOD='/dev/null'
+2025-06-12T11:01:50.3279596Z GOMODCACHE='/home/runner/go/pkg/mod'
+2025-06-12T11:01:50.3280025Z GONOPROXY=''
+2025-06-12T11:01:50.3280314Z GONOSUMDB=''
+2025-06-12T11:01:50.3280611Z GOOS='linux'
+2025-06-12T11:01:50.3280970Z GOPATH='/home/runner/go'
+2025-06-12T11:01:50.3281810Z GOPRIVATE=''
+2025-06-12T11:01:50.3282305Z GOPROXY='https://proxy.golang.org,direct'
+2025-06-12T11:01:50.3282905Z GOROOT='/opt/hostedtoolcache/go/1.24.4/x64'
+2025-06-12T11:01:50.3283399Z GOSUMDB='sum.golang.org'
+2025-06-12T11:01:50.3283780Z GOTELEMETRY='local'
+2025-06-12T11:01:50.3284290Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2025-06-12T11:01:50.3284767Z GOTMPDIR=''
+2025-06-12T11:01:50.3285096Z GOTOOLCHAIN='auto'
+2025-06-12T11:01:50.3285789Z GOTOOLDIR='/opt/hostedtoolcache/go/1.24.4/x64/pkg/tool/linux_amd64'
+2025-06-12T11:01:50.3286348Z GOVCS=''
+2025-06-12T11:01:50.3286696Z GOVERSION='go1.24.4'
+2025-06-12T11:01:50.3287053Z GOWORK=''
+2025-06-12T11:01:50.3287397Z PKG_CONFIG='pkg-config'
+2025-06-12T11:01:50.3287634Z 
+2025-06-12T11:01:50.3288068Z ##[endgroup]
+2025-06-12T11:01:50.3393227Z ##[group]Run go install mvdan.cc/sh/v3/cmd/shfmt@latest
+2025-06-12T11:01:50.3393661Z [36;1mgo install mvdan.cc/sh/v3/cmd/shfmt@latest[0m
+2025-06-12T11:01:50.3461176Z shell: /usr/bin/bash -e {0}
+2025-06-12T11:01:50.3461488Z ##[endgroup]
+2025-06-12T11:01:50.7310829Z go: downloading mvdan.cc/sh/v3 v3.11.0
+2025-06-12T11:01:50.7544125Z go: downloading mvdan.cc/sh v2.6.4+incompatible
+2025-06-12T11:01:50.7894417Z go: downloading github.com/google/renameio/v2 v2.0.0
+2025-06-12T11:01:50.7899767Z go: downloading github.com/rogpeppe/go-internal v1.14.1
+2025-06-12T11:01:50.7900471Z go: downloading golang.org/x/term v0.29.0
+2025-06-12T11:01:50.7916005Z go: downloading mvdan.cc/editorconfig v0.3.0
+2025-06-12T11:01:50.8388157Z go: downloading golang.org/x/sys v0.30.0
+2025-06-12T11:01:56.9354017Z ##[group]Run npx prettier -c '**/*.{md,yml,yaml}'
+2025-06-12T11:01:56.9354383Z [36;1mnpx prettier -c '**/*.{md,yml,yaml}'[0m
+2025-06-12T11:01:56.9406633Z shell: /usr/bin/bash -e {0}
+2025-06-12T11:01:56.9406875Z ##[endgroup]
+2025-06-12T11:01:57.4930425Z npm warn exec The following package was not found and will be installed: prettier@3.5.3
+2025-06-12T11:01:57.7795571Z Checking formatting...
+2025-06-12T11:01:57.9370689Z All matched files use Prettier code style!
+2025-06-12T11:01:58.0136682Z ##[group]Run shfmt -d safe_hashes.sh install.sh
+2025-06-12T11:01:58.0137252Z [36;1mshfmt -d safe_hashes.sh install.sh[0m
+2025-06-12T11:01:58.0212636Z shell: /usr/bin/bash -e {0}
+2025-06-12T11:01:58.0213042Z ##[endgroup]
+2025-06-12T11:01:58.0367687Z Post job cleanup.
+2025-06-12T11:01:58.2001863Z Post job cleanup.
+2025-06-12T11:01:58.3756142Z Post job cleanup.
+2025-06-12T11:01:58.4721065Z [command]/usr/bin/git version
+2025-06-12T11:01:58.4758689Z git version 2.49.0
+2025-06-12T11:01:58.4804660Z Temporarily overriding HOME='/home/runner/work/_temp/7f28dcb3-9e83-4410-83c8-ab8ddca92e65' before making global git config changes
+2025-06-12T11:01:58.4806193Z Adding repository directory to the temporary git global config as a safe directory
+2025-06-12T11:01:58.4819422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/safe-tx-hashes-util/safe-tx-hashes-util
+2025-06-12T11:01:58.4858208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-06-12T11:01:58.4894228Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-06-12T11:01:58.5126702Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-06-12T11:01:58.5148768Z http.https://github.com/.extraheader
+2025-06-12T11:01:58.5162333Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2025-06-12T11:01:58.5192924Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-06-12T11:01:58.5516824Z Cleaning up orphan processes
